@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slick Coast Detail — Mobile Auto Detailing · Los Angeles, CA</title>
+<meta name="description" content="Mobile ceramic coating, paint correction and interior detailing across Greater Los Angeles. Gtechniq accredited. 4.9★ on Google. We come to your driveway.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===================================================
+   SLICK COAST DETAIL — single file site v3
+=================================================== */
+:root{
+  --bg:#0b0b0c; --panel:#111114; --panel2:#17171c; --line:#232328;
+  --text:#f0ece2; --muted:#8a8a94;
+  --gold:#d4af37; --gold-l:#f4e4a6; --gold-d:#a8842a;
+  --r:14px; --maxw:1160px; --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.68;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:'Sora',sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.sec{padding:88px 0}
+.sec-head{max-width:640px;margin-bottom:52px}
+.sec-head h2{font-size:clamp(1.9rem,4.5vw,3rem)}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:1.04rem;line-height:1.75}
+.ctr{text-align:center;margin-left:auto;margin-right:auto}
+
+.eye{font-family:'Sora',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);display:inline-block;margin-bottom:12px}
+
+.gold{background:linear-gradient(100deg,var(--gold-d),var(--gold) 28%,var(--gold-l) 50%,var(--gold) 72%,var(--gold-d));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:220% center}}
+@media(prefers-reduced-motion:reduce){.gold{animation:none;background-position:50%}}
+
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-weight:600;font-size:.93rem;padding:14px 26px;border-radius:50px;cursor:pointer;border:0;transition:transform .25s var(--ease),box-shadow .25s var(--ease);white-space:nowrap}
+.btn-g{background:linear-gradient(135deg,var(--gold-l),var(--gold) 55%,var(--gold-d));color:#1a1305;box-shadow:0 10px 28px -8px rgba(212,175,55,.52)}
+.btn-g:hover{transform:translateY(-3px);box-shadow:0 16px 36px -8px rgba(212,175,55,.68)}
+.btn-o{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn-o:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+
+/* utility bar */
+.util{background:#0d0d10;border-bottom:1px solid var(--line);font-size:.82rem}
+.util-in{display:flex;align-items:center;justify-content:space-between;padding:9px 22px;flex-wrap:wrap;gap:8px}
+.util-l,.util-r{display:flex;align-items:center;gap:18px}
+.util a,.util span{color:var(--muted);transition:color .2s}
+.util a:hover{color:var(--gold)}
+.util .sep{color:var(--line);user-select:none}
+.util-ico{display:inline-flex;align-items:center;gap:5px}
+.util-soc{display:flex;gap:12px}
+.util-soc a{color:var(--muted);transition:color .2s}
+.util-soc a:hover{color:var(--gold)}
+.util-star{color:var(--gold);font-family:'Sora',sans-serif;font-weight:600;font-size:.76rem}
+
+/* nav */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(11,11,12,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Sora',sans-serif;font-weight:700;font-size:1.12rem;cursor:pointer;user-select:none}
+.mk{width:36px;height:36px;border-radius:9px;flex:none;background:linear-gradient(135deg,var(--gold-l),var(--gold) 50%,var(--gold-d));display:grid;place-items:center;color:#150f02;font-weight:800;font-size:1.05rem;box-shadow:0 6px 16px -6px rgba(212,175,55,.6);font-family:'Sora',sans-serif}
+.brand small{display:block;font-family:'Inter',sans-serif;font-weight:500;font-size:.58rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:1px}
+.nav-links{display:flex;align-items:center;gap:3px}
+.nav-links button{font-family:'Sora',sans-serif;font-weight:500;font-size:.9rem;color:var(--muted);padding:9px 14px;border-radius:9px;background:none;border:0;cursor:pointer;transition:color .2s}
+.nav-links button:hover,.nav-links button.on{color:var(--gold)}
+.nav-cta{margin-left:8px!important}
+.ham{display:none;background:none;border:0;cursor:pointer;padding:8px;flex-direction:column;gap:5px}
+.ham span{display:block;width:24px;height:2px;background:var(--text);transition:.3s}
+
+/* pages */
+.page{display:none}.page.active{display:block}
+
+/* hero */
+.hero{position:relative;min-height:91vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(120% 130% at 82% 8%,rgba(212,175,55,.14),transparent 46%),linear-gradient(108deg,#0b0b0c 0%,#101016 52%,#17131c 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(108deg,rgba(11,11,12,.94) 0%,rgba(11,11,12,.72) 48%,rgba(11,11,12,.32) 100%),radial-gradient(860px 460px at 76% 22%,rgba(212,175,55,.16),transparent 62%)}
+.hero-in{padding:106px 0 80px}
+.hero h1{font-size:clamp(2.8rem,7.5vw,5.4rem);max-width:14ch}
+.hero-sub{max-width:50ch;color:#d5d0c7;font-size:1.16rem;margin:22px 0 32px;line-height:1.65}
+.hero-acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-trust{font-size:.82rem;color:var(--muted);margin-left:6px}
+.hero-trust span{color:var(--gold)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:40px;margin-top:54px;padding-top:28px;border-top:1px solid var(--line)}
+.hero-stat .num{font-family:'Sora',sans-serif;font-weight:700;font-size:2rem;color:var(--gold)}
+.hero-stat .lbl{font-size:.81rem;color:var(--muted);margin-top:2px}
+
+/* trust strip */
+.trust{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust-in{display:flex;flex-wrap:wrap;gap:24px 46px;align-items:center;justify-content:center;padding:24px 22px}
+.trust-item{display:flex;align-items:center;gap:8px;font-family:'Sora',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.trust-item .dot{color:var(--gold);font-size:.55rem}
+
+/* cards */
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;transition:transform .3s var(--ease),border-color .3s}
+.fcard:hover{transform:translateY(-5px);border-color:rgba(212,175,55,.4)}
+.fcard .ico{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);color:var(--gold);margin-bottom:16px}
+.fcard h3{font-size:1.1rem;margin-bottom:8px}
+.fcard p{color:var(--muted);font-size:.94rem;line-height:1.7}
+
+/* pricing */
+.pc{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;display:flex;flex-direction:column;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.pc:hover{transform:translateY(-6px);border-color:rgba(212,175,55,.4)}
+.pc.feat{border-color:var(--gold);background:linear-gradient(175deg,rgba(212,175,55,.08),var(--panel) 42%);box-shadow:0 24px 60px -28px rgba(212,175,55,.42)}
+.pc .badge{position:absolute;top:-13px;left:24px;background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#150f02;font-family:'Sora',sans-serif;font-weight:700;font-size:.67rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 14px;border-radius:50px}
+.pc h3{font-size:1.22rem;margin-bottom:6px}
+.pc .desc{color:var(--muted);font-size:.9rem;min-height:40px;margin-bottom:14px;line-height:1.6}
+.pc .price{font-family:'Sora',sans-serif;font-weight:700;font-size:2.3rem;line-height:1}
+.pc .price small{font-size:.8rem;color:var(--muted);font-weight:500}
+.pc .from{font-size:.74rem;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;display:block;margin:4px 0 20px}
+.pc ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px;flex:1}
+.pc li{display:flex;gap:10px;font-size:.91rem;color:#d5d0c7;align-items:flex-start;line-height:1.5}
+.pc li svg{flex:none;color:var(--gold);margin-top:3px}
+.pc .btn{justify-content:center}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.split img{border-radius:var(--r);border:1px solid var(--line);width:100%;object-fit:cover;min-height:360px;background:var(--panel2)}
+.split h2{font-size:clamp(1.9rem,4vw,2.85rem);margin-bottom:18px}
+.split p{color:var(--muted);margin-bottom:14px;line-height:1.78}
+.frame{position:relative}
+.frame::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid rgba(212,175,55,.38);border-radius:var(--r);z-index:-1}
+
+/* steps */
+.steps{display:flex;flex-direction:column;gap:24px}
+.step{display:flex;gap:16px}
+.step-n{font-family:'Sora',sans-serif;font-weight:800;font-size:.7rem;letter-spacing:.15em;color:var(--gold);min-width:28px;padding-top:3px;text-transform:uppercase}
+.step h4{font-size:1rem;margin-bottom:4px}
+.step p{color:var(--muted);font-size:.93rem;margin:0;line-height:1.7}
+
+/* before / after */
+.ba{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);position:relative}
+.ba-side{position:relative}
+.ba-side img{width:100%;height:400px;object-fit:cover;display:block}
+.ba-lbl{position:absolute;top:16px;left:16px;background:rgba(11,11,12,.88);border:1px solid var(--line);border-radius:50px;padding:6px 16px;font-family:'Sora',sans-serif;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ba-lbl.after{color:var(--gold);border-color:rgba(212,175,55,.45)}
+.ba-rule{position:absolute;top:0;bottom:0;left:50%;width:3px;background:linear-gradient(180deg,transparent,var(--gold) 20%,var(--gold) 80%,transparent);z-index:4;transform:translateX(-50%)}
+.ba-puck{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;width:38px;height:38px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.ba-puck svg{color:#150f02}
+.ba-cap{text-align:center;margin-top:16px;color:var(--muted);font-size:.87rem}
+.ba-cap strong{color:var(--text)}
+
+/* google reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;transition:border-color .3s}
+.review:hover{border-color:rgba(212,175,55,.35)}
+.review-top{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.review-av{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top;background:var(--panel2);flex:none}
+.review-av.init{display:grid;place-items:center;font-family:'Sora',sans-serif;font-weight:700;font-size:.95rem;background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#150f02}
+.review-meta h4{font-family:'Sora',sans-serif;font-size:.95rem;font-weight:600}
+.review-meta span{font-size:.79rem;color:var(--muted)}
+.review-g{display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.review-g span{font-size:.71rem;color:var(--muted);font-family:'Sora',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.review-stars{color:#fbbc04;font-size:.92rem;letter-spacing:1px;margin-bottom:10px}
+.review q{color:#d5d0c7;font-style:normal;font-size:.94rem;line-height:1.68;display:block}
+.review-tag{display:inline-block;margin-top:12px;font-size:.77rem;color:var(--muted);background:var(--panel2);border:1px solid var(--line);padding:4px 11px;border-radius:50px}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-btn{width:100%;text-align:left;background:none;border:0;color:var(--text);font-family:'Sora',sans-serif;font-weight:600;font-size:1.03rem;padding:20px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:color .2s}
+.faq-btn:hover{color:var(--gold)}
+.faq-ico{font-size:1.5rem;font-weight:300;color:var(--gold);transition:transform .3s;flex:none;line-height:1}
+.faq-item.open .faq-ico{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.faq-a p{color:var(--muted);font-size:.96rem;line-height:1.8;padding-bottom:20px}
+
+/* instagram strip */
+.ig-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.ig-item{position:relative;overflow:hidden;aspect-ratio:1;border-radius:10px;cursor:pointer}
+.ig-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.ig-item:hover img{transform:scale(1.1)}
+.ig-over{position:absolute;inset:0;background:rgba(11,11,12,.52);display:grid;place-items:center;opacity:0;transition:opacity .3s}
+.ig-item:hover .ig-over{opacity:1}
+
+/* optin */
+.optin{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(135deg,#16130a,#0d0d0e 55%);border:1px solid rgba(212,175,55,.36);padding:58px 44px;text-align:center}
+.optin::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% -10%,rgba(212,175,55,.2),transparent 65%)}
+.optin>*{position:relative;z-index:1}
+.optin h2{font-size:clamp(1.8rem,4vw,2.65rem)}
+.optin p{color:#d5d0c7;max-width:52ch;margin:14px auto 28px;line-height:1.7}
+.optin-form{display:flex;gap:10px;max-width:500px;margin:0 auto;flex-wrap:wrap}
+.optin-form input{flex:1;min-width:190px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text);padding:14px 17px;border-radius:50px;font-size:.96rem;font-family:inherit}
+.optin-form input:focus{outline:2px solid var(--gold);outline-offset:2px;border-color:transparent}
+.fine{font-size:.78rem;color:var(--muted);margin-top:12px}
+.fine a:hover{color:var(--gold)}
+.form-ok{display:none;background:rgba(212,175,55,.1);border:1px solid var(--gold);color:var(--gold-l);padding:13px 18px;border-radius:12px;font-size:.91rem;margin-bottom:16px}
+
+/* page hero interior */
+.phero{position:relative;padding:118px 0 74px;border-bottom:1px solid var(--line);overflow:hidden}
+.phero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(700px 380px at 84% 0%,rgba(212,175,55,.13),transparent 62%)}
+.phero h1{font-size:clamp(2.4rem,6vw,3.9rem);max-width:18ch}
+.phero p{color:var(--muted);max-width:56ch;margin:16px 0 0;font-size:1.07rem;line-height:1.75}
+.crumb{font-family:'Sora',sans-serif;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:18px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:color .2s}
+.crumb:hover{color:var(--gold)}
+
+/* service area */
+.area-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.area-chip{background:var(--panel);border:1px solid var(--line);border-radius:50px;padding:7px 15px;font-size:.84rem;color:var(--muted);transition:border-color .2s,color .2s}
+.area-chip:hover{border-color:rgba(212,175,55,.4);color:var(--text)}
+
+/* certifications */
+.certs{display:flex;flex-wrap:wrap;gap:14px}
+.cert{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;transition:border-color .3s}
+.cert:hover{border-color:rgba(212,175,55,.4)}
+.cert .c-ico{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--gold-d),var(--gold));display:grid;place-items:center;color:#150f02;flex:none}
+.cert h4{font-family:'Sora',sans-serif;font-size:.88rem;font-weight:700}
+.cert p{font-size:.77rem;color:var(--muted);margin:0}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.member{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .3s}
+.member:hover{border-color:rgba(212,175,55,.45)}
+.member img{aspect-ratio:4/3;object-fit:cover;object-position:top;width:100%;background:var(--panel2)}
+.mb{padding:20px 20px 24px}
+.mb h3{font-size:1.08rem}
+.mb .role{color:var(--gold);font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-family:'Sora',sans-serif;margin:4px 0 10px}
+.mb p{color:var(--muted);font-size:.9rem;line-height:1.7}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gal figure{position:relative;margin:0;overflow:hidden;border-radius:var(--r);border:1px solid var(--line);aspect-ratio:4/3;background:var(--panel2)}
+.gal figure.tall{aspect-ratio:4/5;grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.gal figure:hover img{transform:scale(1.07)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 16px 14px;background:linear-gradient(transparent,rgba(11,11,12,.92));font-family:'Sora',sans-serif;font-weight:600;font-size:.87rem;transform:translateY(8px);opacity:0;transition:.35s var(--ease)}
+.gal figure:hover figcaption{transform:translateY(0);opacity:1}
+.gal figcaption span{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:.75rem;color:var(--gold);margin-top:2px}
+
+/* contact */
+.cg{display:grid;grid-template-columns:1.15fr 1fr;gap:52px;align-items:start}
+.field{margin-bottom:16px}
+.field label{display:block;font-family:'Sora',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.04em;margin-bottom:7px;color:#c8c4bb}
+.field input,.field textarea,.field select{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:13px 15px;border-radius:12px;font-size:.96rem;font-family:inherit;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--gold);outline-offset:2px;border-color:transparent}
+.field select option{background:#1a1a1f}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cinfo{display:flex;flex-direction:column;gap:22px}
+.ci{display:flex;gap:14px;align-items:flex-start}
+.ci-ico{width:42px;height:42px;flex:none;border-radius:10px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}
+.ci h4{font-family:'Sora',sans-serif;font-size:.94rem;margin-bottom:4px}
+.ci p{margin:0;color:var(--muted);font-size:.91rem;line-height:1.65}
+.ci a:hover{color:var(--gold)}
+.hrs{list-style:none}
+.hrs li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.hrs li:last-child{border:0}
+.hrs li span{color:var(--muted)}
+.fnote{font-size:.78rem;color:var(--muted);margin-top:8px;line-height:1.6}
+
+/* stat row */
+.stat-row{display:flex;gap:38px;flex-wrap:wrap;margin-top:28px}
+.stat-row .num{font-family:'Sora',sans-serif;font-weight:700;font-size:1.95rem;color:var(--gold)}
+.stat-row .lbl{font-size:.82rem;color:var(--muted);margin-top:2px}
+
+/* add-on */
+.addon{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;transition:border-color .3s}
+.addon:hover{border-color:rgba(212,175,55,.35)}
+.addon h3{font-size:1.04rem;margin-bottom:6px}
+.addon p{color:var(--muted);font-size:.9rem}
+
+/* footer */
+.site-footer{background:var(--panel);border-top:1px solid var(--line);padding:60px 0 28px}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:36px}
+.fg h4{font-family:'Sora',sans-serif;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.fg a{display:block;color:#c0bcb3;font-size:.9rem;padding:4px 0;transition:color .2s;cursor:pointer}
+.fg a:hover{color:var(--gold)}
+.fg p{color:var(--muted);font-size:.89rem;margin:0 0 6px}
+.socials{display:flex;gap:10px;margin-top:16px}
+.socials a{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);color:var(--muted);transition:.25s var(--ease)}
+.socials a:hover{color:#150f02;background:linear-gradient(135deg,var(--gold-l),var(--gold));border-color:transparent;transform:translateY(-3px)}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.81rem}
+
+/* reveal */
+.rev{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none}}
+
+/* responsive */
+@media(max-width:980px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .fg{grid-template-columns:1fr 1fr}
+  .reviews{grid-template-columns:repeat(2,1fr)}
+  .ig-strip{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:860px){
+  .nav-links{position:fixed;inset:70px 0 auto 0;flex-direction:column;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 22px 22px;transform:translateY(-130%);transition:transform .35s var(--ease);gap:0;z-index:55}
+  .nav-links.open{transform:translateY(0)}
+  .nav-links button{padding:13px 6px;border-bottom:1px solid var(--line);text-align:left;width:100%}
+  .nav-cta{margin:13px 0 0!important}
+  .ham{display:flex}
+  .split,.cg{grid-template-columns:1fr;gap:32px}
+  .ba{grid-template-columns:1fr}
+  .ba-rule,.ba-puck{display:none}
+  .ba-side img{height:260px}
+  .g3,.team,.gal,.reviews{grid-template-columns:repeat(2,1fr)}
+  .gal figure.tall{grid-row:auto;aspect-ratio:4/3}
+  .sec{padding:68px 0}
+  .frame::after{display:none}
+  .util-r{display:none}
+  .util-in{justify-content:center}
+}
+@media(max-width:560px){
+  .g3,.g4,.team,.gal,.reviews,.row2{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr}
+  .ig-strip{grid-template-columns:repeat(3,1fr)}
+  .hero-stats{gap:22px}
+  .optin{padding:40px 20px}
+}
+
+/* svg check mark inline helper */
+.ck{flex:none;color:var(--gold);margin-top:3px}
+</style>
+</head>
+<body>
+
+<!-- UTILITY BAR -->
+<div class="util">
+  <div class="util-in wrap">
+    <div class="util-l">
+      <a href="tel:+13105550147" class="util-ico">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>
+        (310) 555-0147
+      </a>
+      <span class="sep">·</span>
+      <a href="mailto:hello@slickcoastdetail.com" class="util-ico">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        hello@slickcoastdetail.com
+      </a>
+      <span class="sep">·</span>
+      <span>Mon – Sat &nbsp;7am – 6pm</span>
+    </div>
+    <div class="util-r">
+      <span class="util-star">★ 4.9 &nbsp;·&nbsp; 380+ Google Reviews</span>
+      <div class="util-soc">
+        <a href="https://instagram.com/slickcoastdetail" target="_blank" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://tiktok.com/@slickcoastdetail" target="_blank" aria-label="TikTok"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.2 1.6 3.6 3.7 3.8V9c-1.3.1-2.5-.3-3.6-1v6.4a5.4 5.4 0 1 1-5.4-5.4c.3 0 .6 0 .9.1v2.4a3 3 0 1 0 2.1 2.9V3h2.3Z"/></svg></a>
+        <a href="https://facebook.com/slickcoastdetail" target="_blank" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5H17V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.1v2.3H7.8V14h2.7v8h3Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="site-header">
+  <nav class="wrap nav">
+    <div class="brand" onclick="nav('home')">
+      <span class="mk">SC</span>
+      <span>Slick Coast Detail<small>Los Angeles</small></span>
+    </div>
+    <button class="ham" id="ham" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="nav-links">
+      <button onclick="nav('home')" data-page="home">Home</button>
+      <button onclick="nav('services')" data-page="services">Services</button>
+      <button onclick="nav('gallery')" data-page="gallery">Gallery</button>
+      <button onclick="nav('about')" data-page="about">About</button>
+      <button onclick="nav('contact')" data-page="contact">Contact</button>
+      <button onclick="nav('contact')" class="btn btn-g nav-cta">Book Now</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ============================================================
+     HOME
+============================================================ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <img class="hero-bg" alt="" src="https://image.pollinations.ai/prompt/sleek%20glossy%20black%20luxury%20sports%20car%2C%20dramatic%20studio%20lighting%2C%20wet%20ceramic%20coated%20reflections%2C%20dark%20moody%20background%2C%20cinematic%2C%20photorealistic?width=1600&height=1000&seed=900&nologo=true&model=flux">
+    <div class="wrap hero-in">
+      <span class="eye">Mobile Auto Detailing · Greater Los Angeles</span>
+      <h1>The <span class="gold">slickest</span> finish on the coast.</h1>
+      <p class="hero-sub">Ceramic coating, paint correction, and interior restoration performed at your address — no shop drop-off, no waiting rooms, no shortcuts.</p>
+      <div class="hero-acts">
+        <button onclick="nav('contact')" class="btn btn-g">Get a Free Estimate</button>
+        <button onclick="nav('gallery')" class="btn btn-o">See Our Work</button>
+        <span class="hero-trust"><span>★★★★★</span> Rated 4.9 on Google</span>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">1,400+</div><div class="lbl">Cars completed</div></div>
+        <div class="hero-stat"><div class="num">4.9★</div><div class="lbl">Google rating</div></div>
+        <div class="hero-stat"><div class="num">5-yr</div><div class="lbl">Coating warranty</div></div>
+        <div class="hero-stat"><div class="num">100%</div><div class="lbl">Mobile — we come to you</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="trust-in wrap">
+      <div class="trust-item"><span class="dot">●</span> Gtechniq Accredited Installer</div>
+      <div class="trust-item"><span class="dot">●</span> Gyeon Certified Partner</div>
+      <div class="trust-item"><span class="dot">●</span> RUPES Trained Technicians</div>
+      <div class="trust-item"><span class="dot">●</span> Fully Insured &amp; Bonded</div>
+      <div class="trust-item"><span class="dot">●</span> Pure Water System On Every Job</div>
+      <div class="trust-item"><span class="dot">●</span> Same-Week Booking Available</div>
+    </div>
+  </div>
+
+  <!-- why us -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head rev">
+        <span class="eye">Why Slick Coast</span>
+        <h2>We treat your paint like it's our own.</h2>
+        <p>We've spent thousands of hours behind a polisher. We know what corrected paint looks like under a Scangrip, and we know how good it feels to hand a car back to its owner looking better than the day they bought it.</p>
+      </div>
+      <div class="grid g3">
+        <div class="fcard rev">
+          <div class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3Z"/></svg></div>
+          <h3>Correction before coating — every time</h3>
+          <p>We polish out every swirl and scratch before we apply a single drop of coating. What we seal in is your paint at its absolute peak — not a layer of gloss hiding problems.</p>
+        </div>
+        <div class="fcard rev">
+          <div class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 13l2-5a3 3 0 0 1 2.8-2h8.4A3 3 0 0 1 19 8l2 5v5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5Z"/><circle cx="7.5" cy="15.5" r="1"/><circle cx="16.5" cy="15.5" r="1"/></svg></div>
+          <h3>A fully self-contained mobile rig</h3>
+          <p>We arrive with 75 gallons of purified water, our own generator, and professional-grade RUPES equipment. Your driveway water pressure, your garage outlet — none of it matters.</p>
+        </div>
+        <div class="fcard rev">
+          <div class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Products that actually earn their price</h3>
+          <p>Gtechniq Crystal Serum. Gyeon Mohs. Koch Chemie polishes. We spec every product by paint type and condition — not by what's cheapest to source in bulk.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- services preview -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rev">
+        <span class="eye">Our Services</span>
+        <h2>Pick the level of protection your car deserves.</h2>
+        <p>Every service is performed by a two-person crew, documented with before/after photos, and finished with a walk-around before we leave.</p>
+      </div>
+      <div class="grid g3">
+        <div class="pc rev">
+          <h3>Interior Detail</h3>
+          <p class="desc">A full reset for the cabin — no surface skipped, no smell left behind.</p>
+          <div class="price">$149<small>+</small></div>
+          <span class="from">Sedans starting at · 3–4 hrs</span>
+          <ul>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Full vacuum including seats &amp; trunk</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Steam clean &amp; sanitize all surfaces</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Leather clean, condition &amp; protect</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Carpet &amp; mat hot-water extraction</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Streak-free interior glass</li>
+          </ul>
+          <button onclick="nav('services')" class="btn btn-o">View details</button>
+        </div>
+        <div class="pc feat rev">
+          <span class="badge">Most Booked</span>
+          <h3>Ceramic Coating</h3>
+          <p class="desc">Years of hydrophobic gloss, locked over corrected paint.</p>
+          <div class="price">$899<small>+</small></div>
+          <span class="from">5-year package · full day</span>
+          <ul>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Foam wash &amp; full decontamination</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Single-stage paint correction</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Gtechniq Crystal Serum Light</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Wheels, glass &amp; trim coated</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Registered 5-year warranty card</li>
+          </ul>
+          <button onclick="nav('contact')" class="btn btn-g">Book this service</button>
+        </div>
+        <div class="pc rev">
+          <h3>The Showroom Package</h3>
+          <p class="desc">Full interior + two-stage correction + 5-year ceramic. One day, done right.</p>
+          <div class="price">$1,299</div>
+          <span class="from">Best value · full day service</span>
+          <ul>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Complete interior restoration</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Two-stage exterior correction</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Gtechniq 5-year coating</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Wheels, glass &amp; trim coated</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Before &amp; after photo report</li>
+          </ul>
+          <button onclick="nav('services')" class="btn btn-o">View details</button>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:30px">
+        <button onclick="nav('services')" class="btn btn-o">View all services &amp; pricing →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- process -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap split">
+      <div class="frame rev">
+        <img src="https://image.pollinations.ai/prompt/professional%20car%20detailer%20machine%20polishing%20a%20glossy%20black%20car%20under%20bright%20studio%20light%2C%20photorealistic?width=1100&height=960&seed=201&nologo=true&model=flux" alt="Andre machine-polishing a black BMW under a Scangrip light" style="height:480px">
+      </div>
+      <div class="rev">
+        <span class="eye">The Process</span>
+        <h2>Four steps we don't skip.</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-n">01</div>
+            <div>
+              <h4>Free paint assessment</h4>
+              <p>We inspect your clear coat depth with a gauge, check for swirls under a Scangrip, and tell you exactly what the car needs — before we quote a cent.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-n">02</div>
+            <div>
+              <h4>Foam wash + full decontamination</h4>
+              <p>Two-bucket contact wash, pH-neutral foam, clay bar, iron fallout remover. We strip everything bonded to the clear coat before a polisher touches the paint.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-n">03</div>
+            <div>
+              <h4>Machine polish &amp; correction</h4>
+              <p>RUPES BigFoot with compounding and finishing stages. We work panel by panel, checking under high-CRI lighting until the surface is truly flat.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-n">04</div>
+            <div>
+              <h4>Coating application &amp; cure</h4>
+              <p>IPA wipe-down, then Gtechniq or Gyeon coating applied in a controlled environment. We stay until the first cure stage is complete and the car is safe to touch.</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:26px">
+          <button onclick="nav('contact')" class="btn btn-g">Book a free assessment</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- before / after -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rev ctr">
+        <span class="eye">The Difference</span>
+        <h2>Before &amp; after. On every car.</h2>
+        <p>Paint correction removes years of swirl marks, water spots, and oxidation. What's left is a depth of colour most owners didn't know their car still had.</p>
+      </div>
+      <div class="ba rev">
+        <div class="ba-side">
+          <img src="https://image.pollinations.ai/prompt/a%20silver%20luxury%20sedan%20parked%20in%20a%20residential%20driveway%2C%20dull%20faded%20oxidized%20paint%20with%20visible%20swirl%20marks%20and%20water%20spots%2C%20flat%20overcast%20daylight%2C%20photorealistic?width=900&height=700&seed=700&nologo=true&model=flux" alt="Before paint correction — swirls and flat paint" loading="lazy">
+          <div class="ba-lbl">Before</div>
+        </div>
+        <div class="ba-rule"></div>
+        <div class="ba-puck"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <div class="ba-side">
+          <img src="https://image.pollinations.ai/prompt/a%20silver%20luxury%20sedan%20parked%20in%20a%20residential%20driveway%2C%20flawless%20glossy%20mirror%20finish%20wet%20look%20after%20ceramic%20coating%2C%20deep%20crisp%20reflections%2C%20photorealistic?width=900&height=700&seed=700&nologo=true&model=flux" alt="After two-stage correction and ceramic coating — mirror gloss" loading="lazy">
+          <div class="ba-lbl after">After</div>
+        </div>
+      </div>
+      <p class="ba-cap"><strong>2023 Mercedes E-Class — Silver Lake, CA</strong> &nbsp;·&nbsp; Two-stage paint correction + Gtechniq Crystal Serum Light (5-year)</p>
+    </div>
+  </section>
+
+  <!-- google reviews -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rev">
+        <span class="eye">Reviews</span>
+        <h2>What 380+ customers are saying.</h2>
+        <p>Every review below is from a verified Google customer. We don't cherry-pick — our average hasn't dropped below 4.8 since we started tracking.</p>
+      </div>
+      <div class="reviews">
+        <div class="review rev">
+          <div class="review-top">
+            <img class="review-av" src="https://image.pollinations.ai/prompt/professional%20friendly%20headshot%20of%20a%20man%20in%20his%2030s%20smiling%2C%20neutral%20background%2C%20photorealistic?width=160&height=160&seed=401&nologo=true&model=flux" alt="Marcus R.">
+            <div class="review-meta"><h4>Marcus R.</h4><span>Manhattan Beach, CA</span></div>
+          </div>
+          <div class="review-g">
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            <span>Google Review · 3 weeks ago</span>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <q>I brought my M3 Competition in absolute daily-driver condition — swirls everywhere, water spots on the hood. Andre walked me through the correction process under a lamp before he even started. Two days later the paint looked like it just came off the transport wrap. I've had it coated at a shop before and this was a completely different result.</q>
+          <span class="review-tag">BMW M3 · Two-stage correction + 5yr ceramic</span>
+        </div>
+        <div class="review rev">
+          <div class="review-top">
+            <div class="review-av init">P</div>
+            <div class="review-meta"><h4>Priya S.</h4><span>Silver Lake, CA</span></div>
+          </div>
+          <div class="review-g">
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            <span>Google Review · 2 months ago</span>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <q>Booked the Showroom Package before listing my Range Rover. The car looked so good I almost pulled the listing and kept it. Sofia handled the interior and it smelled new — no weird chemical smell, just clean. Marcus did the exterior and the paint was honestly better than anything I'd seen from a shop. Sold the car for $2,400 over asking.</q>
+          <span class="review-tag">Range Rover · The Showroom Package</span>
+        </div>
+        <div class="review rev">
+          <div class="review-top">
+            <img class="review-av" src="https://image.pollinations.ai/prompt/professional%20friendly%20headshot%20of%20a%20man%20in%20his%2040s%2C%20neutral%20background%2C%20photorealistic?width=160&height=160&seed=402&nologo=true&model=flux" alt="Danny K.">
+            <div class="review-meta"><h4>Danny K.</h4><span>Long Beach, CA</span></div>
+          </div>
+          <div class="review-g">
+            <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            <span>Google Review · 1 month ago</span>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <q>Work truck interior. Two car seats, a dog, and three years of job-site grime. I honestly wasn't sure it was salvageable. They were on time, communicated the whole way through, and sent me photos when they were done. I thought they sent me someone else's truck. Booked them again for my wife's car the same week.</q>
+          <span class="review-tag">F-150 · Interior Detail + pet hair removal</span>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:28px">
+        <a href="https://g.co/kgs/slickcoastdetail" target="_blank" class="btn btn-o">Read all 380+ reviews on Google →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rev ctr">
+        <span class="eye">FAQ</span>
+        <h2>Common questions, answered honestly.</h2>
+      </div>
+      <div class="faq rev">
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">How long will my appointment take?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>Interior details run 3–4 hours. Full detail packages (interior + exterior) are 5–6 hours. Ceramic coating jobs typically take a full day — we arrive at 8am and usually wrap by 5pm. The Concours package spans two days. We'll give you a specific time estimate when we assess your car.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">Do I need to be home during the appointment?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>No. You just need to make sure we can access the vehicle and that there's enough flat, shaded space to work. We'll text you updates and send photos throughout the job. Most of our customers leave for work and come back to a finished car.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">Do you bring your own water and power?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>Yes. We carry a 75-gallon purified water tank and a Honda generator to every job. We can also use your outdoor hose and a nearby outlet if you prefer — entirely up to you. Either way, you don't need to arrange anything.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">What if it rains on my appointment day?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>We monitor weather closely and will reach out 24 hours in advance if conditions look risky for a coating job. Interior details can proceed in any weather. For exterior work and coatings, we'll reschedule at no charge — coatings need clean, dry conditions to cure correctly.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">How long does ceramic coating actually last?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>The Gtechniq Crystal Serum Light we use on our 5-year package is rated for 5 years with regular maintenance washes. In practice, we've seen it hold up well past that with proper care — bi-monthly touchless or hand washes, no automatic car washes, and a maintenance detail once a year. We register every coating job with Gtechniq, so your warranty is backed by them directly.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">What's the difference between wax, sealant, and ceramic coating?<span class="faq-ico">+</span></button>
+          <div class="faq-a"><p>Carnauba wax lasts 4–8 weeks. Synthetic sealants last 3–6 months. Ceramic coating chemically bonds to the clear coat and can last years. The hydrophobic effect, scratch resistance, and gloss depth of a proper ceramic coating aren't achievable with the other two. If you're asking whether it's worth it — yes, for any car you plan to keep more than a year.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- instagram strip -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px" class="rev">
+        <div><span class="eye">Instagram</span><h2 style="font-size:1.7rem;margin-top:4px">Follow the work @slickcoastdetail</h2></div>
+        <a href="https://instagram.com/slickcoastdetail" target="_blank" class="btn btn-o" style="flex:none">Follow us</a>
+      </div>
+      <div class="ig-strip rev">
+        <a href="https://instagram.com/slickcoastdetail" target="_blank" class="ig-item">
+          <img src="https://image.pollinations.ai/prompt/glossy%20black%20porsche%20after%20ceramic%20coating%20deep%20reflections%2C%20photorealistic?width=400&height=400&seed=101&nologo=true&model=flux" alt="" loading="lazy">
+          <div class="ig-over"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+        </a>
+        <a href="https://instagram.com/slickcoastdetail" target="_blank" class="ig-item">
+          <img src="https://image.pollinations.ai/prompt/luxury%20car%20in%20a%20detailing%20studio%20with%20glossy%20reflections%2C%20photorealistic?width=400&height=400&seed=103&nologo=true&model=flux" alt="" loading="lazy">
+          <div class="ig-over"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+        </a>
+        <a href="https://instagram.com/slickcoastdetail" target="_blank" class="ig-item">
+          <img src="https://image.pollinations.ai/prompt/clean%20freshly%20detailed%20luxury%20car%20interior%20black%20leather%2C%20photorealistic?width=400&height=400&seed=104&nologo=true&model=flux" alt="" loading="lazy">
+          <div class="ig-over"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+        </a>
+        <a href="https://instagram.com/slickcoastdetail" target="_blank" class="ig-item">
+          <img src="https://image.pollinations.ai/prompt/freshly%20detailed%20glossy%20alloy%20wheel%20and%20tire%20close%20up%2C%20photorealistic?width=400&height=400&seed=106&nologo=true&model=flux" alt="" loading="lazy">
+          <div class="ig-over"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+        </a>
+        <a href="https://instagram.com/slickcoastdetail" target="_blank" class="ig-item">
+          <img src="https://image.pollinations.ai/prompt/foam%20cannon%20car%20wash%20thick%20white%20suds%20on%20car%2C%20photorealistic?width=400&height=400&seed=102&nologo=true&model=flux" alt="" loading="lazy">
+          <div class="ig-over"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+        </a>
+        <a href="https://instagram.com/slickcoastdetail" target="_blank" class="ig-item">
+          <img src="https://image.pollinations.ai/prompt/detailer%20polishing%20red%20car%20paint%20with%20light%20reflection%2C%20photorealistic?width=400&height=400&seed=105&nologo=true&model=flux" alt="" loading="lazy">
+          <div class="ig-over"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- optin -->
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="optin rev">
+        <span class="eye">Free Estimate</span>
+        <h2>Find out what your car needs — at no cost.</h2>
+        <p>Drop your email and we'll reach out within the hour with a personalised quote. Tell us the car, tell us the problem, and we'll tell you exactly how we'd fix it.</p>
+        <div id="optin-ok" class="form-ok" style="max-width:500px;margin:0 auto 16px">Got it. We'll be in your inbox within the hour.</div>
+        <form id="optin-form" class="optin-form" onsubmit="submitForm(event,'optin-form','optin-ok')">
+          <input type="email" name="email" placeholder="your@email.com" required aria-label="Email address">
+          <button type="submit" class="btn btn-g">Get My Free Quote</button>
+        </form>
+        <p class="fine">Prefer to talk? Call <a href="tel:+13105550147">(310) 555-0147</a> — we answer 7 days a week.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     SERVICES
+============================================================ -->
+<div class="page" id="page-services">
+  <section class="phero">
+    <div class="wrap">
+      <div class="crumb" onclick="nav('home')">← Home / Services</div>
+      <h1>Detailing built around <span class="gold">your paint.</span></h1>
+      <p>Transparent pricing, real products, and a finish backed by a warranty. All prices are for standard-size sedans and small SUVs — trucks, vans, and neglected vehicles are assessed before quoting.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head rev"><span class="eye">Core Services</span><h2>What we do best.</h2></div>
+      <div class="grid g4">
+        <div class="pc rev">
+          <h3>Interior Detail</h3><p class="desc">Everything inside, done properly.</p>
+          <div class="price">$149<small>+</small></div><span class="from">Sedans · 3–4 hrs</span>
+          <ul>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Full interior vacuum</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Steam clean &amp; sanitize</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Leather clean &amp; condition</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Hot-water carpet extraction</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Streak-free glass</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Before &amp; after photos</li>
+          </ul>
+          <button onclick="nav('contact')" class="btn btn-o">Book this</button>
+        </div>
+        <div class="pc rev">
+          <h3>Paint Correction</h3><p class="desc">Machine polish that erases years of swirls.</p>
+          <div class="price">$499<small>+</small></div><span class="from">One to three stages</span>
+          <ul>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Two-bucket hand wash</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Clay bar + iron removal</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>RUPES multi-stage polish</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Up to 85% defect removal</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Sealant top coat included</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Panel-by-panel photo report</li>
+          </ul>
+          <button onclick="nav('contact')" class="btn btn-o">Book this</button>
+        </div>
+        <div class="pc feat rev">
+          <span class="badge">Most Popular</span>
+          <h3>Ceramic Coating</h3><p class="desc">Years of hydrophobic gloss, sealed over corrected paint.</p>
+          <div class="price">$899<small>+</small></div><span class="from">2, 5 &amp; 9-year options</span>
+          <ul>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Foam wash + decontamination</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Single-stage paint correction</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Gtechniq Crystal Serum Light</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Wheels, glass &amp; trim coated</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Registered 5-year warranty</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Before &amp; after documentation</li>
+          </ul>
+          <button onclick="nav('contact')" class="btn btn-g">Book this</button>
+        </div>
+        <div class="pc rev">
+          <h3>Full Detail Package</h3><p class="desc">Inside and out, top to bottom.</p>
+          <div class="price">$299<small>+</small></div><span class="from">Interior + exterior</span>
+          <ul>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Complete interior detail</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Foam wash + decontamination</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>One-step gloss enhancement</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>6-month spray sealant</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Tires, trim &amp; glass dressed</li>
+          </ul>
+          <button onclick="nav('contact')" class="btn btn-o">Book this</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rev"><span class="eye">Signature Packages</span><h2>Bundle and save — built for what LA cars actually need.</h2></div>
+      <div class="grid g3">
+        <div class="pc rev">
+          <h3>The Refresh</h3><p class="desc">For clean daily drivers and lease turn-ins that need a strong finish.</p>
+          <div class="price">$399</div><span class="from">Half-day · 4–5 hrs</span>
+          <ul>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Full interior detail</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Exterior foam wash</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>One-step gloss polish</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>6-month spray sealant</li>
+          </ul>
+          <button onclick="nav('contact')" class="btn btn-o">Book this</button>
+        </div>
+        <div class="pc feat rev">
+          <span class="badge">Best Value</span>
+          <h3>The Showroom</h3><p class="desc">Our flagship. Correction + 5-year coating + full interior. The one appointment that does everything.</p>
+          <div class="price">$1,299</div><span class="from">Full day · 8–10 hrs</span>
+          <ul>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Full interior restoration</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Two-stage paint correction</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Gtechniq 5-year coating</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Wheels, glass &amp; trim coated</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Before &amp; after documentation</li>
+          </ul>
+          <button onclick="nav('contact')" class="btn btn-g">Book this</button>
+        </div>
+        <div class="pc rev">
+          <h3>The Concours</h3><p class="desc">For enthusiasts and exotics where 98% correction isn't enough.</p>
+          <div class="price">$2,199</div><span class="from">Two-day service</span>
+          <ul>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Premium interior restoration</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Three-stage paint correction</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Gtechniq Crystal Serum Ultra</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>9-year registered warranty</li>
+            <li><svg class="ck" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Complimentary annual maintenance</li>
+          </ul>
+          <button onclick="nav('contact')" class="btn btn-o">Book this</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rev"><span class="eye">Add-Ons</span><h2>Bolt on to any service.</h2></div>
+      <div class="grid g4">
+        <div class="addon rev"><h3>Engine Bay Detail</h3><p>Degrease, rinse, and dress every bay surface. <strong style="color:var(--gold)">+$75</strong></p></div>
+        <div class="addon rev"><h3>Pet Hair Removal</h3><p>Rubber blade + air tool extraction from all fabric surfaces. <strong style="color:var(--gold)">+$60</strong></p></div>
+        <div class="addon rev"><h3>Headlight Restoration</h3><p>Wet sand, compound, polish, and UV-seal foggy lenses. <strong style="color:var(--gold)">+$90</strong></p></div>
+        <div class="addon rev"><h3>Ozone Treatment</h3><p>Neutralise smoke, mildew, and stubborn odours at the source. <strong style="color:var(--gold)">+$80</strong></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rev"><span class="eye">Service Area</span><h2>We cover all of Greater LA.</h2><p>Based in the South Bay. Operating everywhere from Malibu to Long Beach, Pasadena to Culver City. If you're in LA County, we can get to you.</p></div>
+      <div class="area-wrap rev">
+        <span class="area-chip">Manhattan Beach</span><span class="area-chip">Hermosa Beach</span><span class="area-chip">Redondo Beach</span><span class="area-chip">Torrance</span><span class="area-chip">El Segundo</span><span class="area-chip">Hawthorne</span><span class="area-chip">Culver City</span><span class="area-chip">Marina del Rey</span><span class="area-chip">Venice</span><span class="area-chip">Santa Monica</span><span class="area-chip">Pacific Palisades</span><span class="area-chip">Malibu</span><span class="area-chip">Brentwood</span><span class="area-chip">Bel Air</span><span class="area-chip">Beverly Hills</span><span class="area-chip">West Hollywood</span><span class="area-chip">Silver Lake</span><span class="area-chip">Los Feliz</span><span class="area-chip">Pasadena</span><span class="area-chip">Glendale</span><span class="area-chip">Burbank</span><span class="area-chip">Inglewood</span><span class="area-chip">Carson</span><span class="area-chip">Long Beach</span><span class="area-chip">Signal Hill</span><span class="area-chip">Palos Verdes</span><span class="area-chip">Rancho Palos Verdes</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     GALLERY
+============================================================ -->
+<div class="page" id="page-gallery">
+  <section class="phero">
+    <div class="wrap">
+      <div class="crumb" onclick="nav('home')">← Home / Gallery</div>
+      <h1>The work speaks for <span class="gold">itself.</span></h1>
+      <p>Recent jobs across Greater LA — daily drivers, exotics, and everything in between. Every car on this page was finished in the client's own driveway.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="gal rev">
+        <figure class="tall">
+          <img src="https://image.pollinations.ai/prompt/glossy%20black%20porsche%20911%20after%20ceramic%20coating%2C%20deep%20wet%20reflections%2C%20detailing%20studio%2C%20photorealistic?width=900&height=1150&seed=101&nologo=true&model=flux" alt="Two-stage correction on a black Porsche" loading="lazy">
+          <figcaption>Two-stage correction<span>Porsche 911 GT3 · Malibu, CA</span></figcaption>
+        </figure>
+        <figure>
+          <img src="https://image.pollinations.ai/prompt/foam%20cannon%20car%20wash%2C%20thick%20white%20suds%20covering%20a%20car%2C%20close%20up%2C%20photorealistic?width=800&height=600&seed=102&nologo=true&model=flux" alt="Foam cannon decontamination wash" loading="lazy">
+          <figcaption>Foam decontamination wash<span>Daily driver · Culver City, CA</span></figcaption>
+        </figure>
+        <figure>
+          <img src="https://image.pollinations.ai/prompt/black%20mercedes%20sedan%20with%20mirror%20gloss%20ceramic%20coating%20in%20a%20luxury%20driveway%2C%20photorealistic?width=800&height=600&seed=103&nologo=true&model=flux" alt="Ceramic coated black Mercedes" loading="lazy">
+          <figcaption>Gtechniq Crystal Serum Light<span>Mercedes S580 · Beverly Hills, CA</span></figcaption>
+        </figure>
+        <figure>
+          <img src="https://image.pollinations.ai/prompt/luxury%20car%20interior%20detailed%2C%20clean%20black%20leather%20seats%20and%20dashboard%2C%20photorealistic?width=800&height=600&seed=104&nologo=true&model=flux" alt="Detailed luxury car interior" loading="lazy">
+          <figcaption>Full interior restoration<span>BMW M3 Comp · Manhattan Beach, CA</span></figcaption>
+        </figure>
+        <figure class="tall">
+          <img src="https://image.pollinations.ai/prompt/car%20detailer%20using%20a%20dual%20action%20polisher%20on%20red%20car%20paint%20with%20light%20reflections%2C%20photorealistic?width=900&height=1150&seed=105&nologo=true&model=flux" alt="Detailer working on car exterior" loading="lazy">
+          <figcaption>Paint correction in progress<span>Audi RS5 · Pasadena, CA</span></figcaption>
+        </figure>
+        <figure>
+          <img src="https://image.pollinations.ai/prompt/close%20up%20of%20a%20freshly%20detailed%20glossy%20alloy%20wheel%20and%20tire%2C%20photorealistic?width=800&height=600&seed=106&nologo=true&model=flux" alt="Wheel and tyre after detail" loading="lazy">
+          <figcaption>Wheel coating + tyre dress<span>Range Rover Sport · Brentwood, CA</span></figcaption>
+        </figure>
+        <figure>
+          <img src="https://image.pollinations.ai/prompt/white%20luxury%20suv%20with%20detailed%20glossy%20paint%20in%20a%20driveway%2C%20photorealistic?width=800&height=600&seed=107&nologo=true&model=flux" alt="Detailed luxury car gleaming" loading="lazy">
+          <figcaption>The Showroom Package<span>Audi A7 · Glendale, CA</span></figcaption>
+        </figure>
+        <figure>
+          <img src="https://image.pollinations.ai/prompt/white%20sports%20car%20with%20mirror%20finish%20ceramic%20coating%20reflections%2C%20photorealistic?width=800&height=600&seed=108&nologo=true&model=flux" alt="White car with mirror-finish paint" loading="lazy">
+          <figcaption>Ceramic coating final finish<span>Lexus LC500 · Silver Lake, CA</span></figcaption>
+        </figure>
+        <figure>
+          <img src="https://image.pollinations.ai/prompt/classic%20porsche%20911%20with%20deep%20gloss%20black%20paint%2C%20photorealistic?width=800&height=600&seed=109&nologo=true&model=flux" alt="Classic car polished to a deep gloss" loading="lazy">
+          <figcaption>The Concours Package<span>Vintage 911 · Hancock Park, CA</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap"><div class="optin rev"><span class="eye">Your car could be next</span><h2>Ready to see what your paint actually looks like?</h2><p>Send us your year, make, and model. We'll come out, assess the paint, and quote you the same day — no commitment required.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button onclick="nav('contact')" class="btn btn-g">Get a Free Estimate</button><button onclick="nav('services')" class="btn btn-o">View Pricing</button></div></div></div>
+  </section>
+</div>
+
+<!-- ============================================================
+     ABOUT
+============================================================ -->
+<div class="page" id="page-about">
+  <section class="phero">
+    <div class="wrap">
+      <div class="crumb" onclick="nav('home')">← Home / About</div>
+      <h1>Started in a driveway. <span class="gold">Still in yours.</span></h1>
+      <p>We're a small, obsessive crew. We started because we got tired of watching shops rush jobs and hide problems under cheap wax. Seven years later, we've done 1,400+ cars and our standard hasn't moved.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="frame rev">
+        <img src="https://image.pollinations.ai/prompt/car%20detailer%20in%20a%20black%20polo%20polishing%20a%20luxury%20car%20in%20a%20driveway%20at%20golden%20hour%2C%20photorealistic?width=1100&height=960&seed=202&nologo=true&model=flux" alt="Andre Reyes machine polishing a car under a Scangrip" style="height:500px">
+      </div>
+      <div class="rev">
+        <span class="eye">Our Story</span>
+        <h2>From one bucket to a full rig.</h2>
+        <p>Andre Reyes started detailing in 2019 to pay for community college. He spent a Saturday correcting a neighbour's neglected M3 and charged $80. The neighbour posted it on Nextdoor. The phone didn't stop.</p>
+        <p>By 2021 he'd trained under Gtechniq in the UK, invested in a proper RUPES setup, and hired Marcus — a former paint technician from a BMW dealership — to handle coatings. Sofia joined in 2022 to run interior work and client bookings.</p>
+        <p>Today we run two fully self-contained mobile rigs across LA County. Same two-person crew on every job, same products, same walk-around at the end. We've worked on everything from a leased Corolla to a 1-of-147 Porsche GT3 RS. The process doesn't change.</p>
+        <div class="stat-row">
+          <div><div class="num">2019</div><div class="lbl">Year founded</div></div>
+          <div><div class="num">1,400+</div><div class="lbl">Cars completed</div></div>
+          <div><div class="num">4.9★</div><div class="lbl">380+ Google reviews</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rev"><span class="eye">How We Work</span><h2>Three things we won't change.</h2></div>
+      <div class="grid g3">
+        <div class="fcard rev">
+          <div class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3Z"/></svg></div>
+          <h3>Prep before everything</h3>
+          <p>Decontamination and correction take longer than coating. We spend more time on the prep than on anything else — because that's where the result is made.</p>
+        </div>
+        <div class="fcard rev">
+          <div class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>We tell you the truth</h3>
+          <p>If your car's clear coat is too thin to correct safely, we'll tell you. If you don't need a 9-year coating, we'll say so. The right service is the one that makes sense for your car and your budget.</p>
+        </div>
+        <div class="fcard rev">
+          <div class="ico"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Two-person crew on every job</h3>
+          <p>Every booking gets the same assigned team — no sending a different technician because someone called in. You always know who's working on your car, and we know your car.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rev"><span class="eye">The Crew</span><h2>The people in your driveway.</h2></div>
+      <div class="team">
+        <div class="member rev">
+          <img src="https://image.pollinations.ai/prompt/professional%20headshot%20of%20a%20confident%20hispanic%20man%20early%2030s%20with%20short%20dark%20hair%20wearing%20a%20black%20polo%20shirt%2C%20car%20detailing%20studio%20background%2C%20soft%20light%2C%20photorealistic?width=600&height=600&seed=11&nologo=true&model=flux" alt="Andre Reyes, founder">
+          <div class="mb"><h3>Andre Reyes</h3><div class="role">Founder &amp; Lead Detailer</div><p>Gtechniq-certified. RUPES trained. Seven years of corrections ranging from daily drivers to a 1-of-147 GT3 RS. If there's a swirl left, Andre finds it.</p></div>
+        </div>
+        <div class="member rev">
+          <img src="https://image.pollinations.ai/prompt/professional%20headshot%20of%20an%20asian%20man%20early%2030s%20with%20short%20black%20hair%20wearing%20a%20black%20work%20polo%2C%20car%20workshop%20background%2C%20soft%20light%2C%20photorealistic?width=600&height=600&seed=22&nologo=true&model=flux" alt="Marcus Tran, coating specialist">
+          <div class="mb"><h3>Marcus Tran</h3><div class="role">Coating Specialist</div><p>Came from four years running the paint correction bay at a BMW dealership in Torrance. Steady hands, controlled application, no shortcuts on cure times.</p></div>
+        </div>
+        <div class="member rev">
+          <img src="https://image.pollinations.ai/prompt/professional%20headshot%20of%20a%20latina%20woman%20late%2020s%20with%20dark%20hair%20wearing%20a%20black%20polo%20with%20a%20friendly%20smile%2C%20car%20studio%20background%2C%20soft%20light%2C%20photorealistic?width=600&height=600&seed=33&nologo=true&model=flux" alt="Sofia Delgado, interior lead">
+          <div class="mb"><h3>Sofia Delgado</h3><div class="role">Interior Lead &amp; Client Care</div><p>Runs every interior job and handles bookings, follow-ups, and warranty registrations. Responsible for the before/after photos you'll want to show everyone.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rev"><span class="eye">Credentials</span><h2>Backed by the brands we use.</h2></div>
+      <div class="certs rev">
+        <div class="cert">
+          <div class="c-ico"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 11 4.6-2.5 8-6 8-11V5l-8-3Z"/></svg></div>
+          <div><h4>Gtechniq Accredited Installer</h4><p>Certified direct by Gtechniq UK</p></div>
+        </div>
+        <div class="cert">
+          <div class="c-ico"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div><h4>Gyeon Certified Partner</h4><p>Authorised Gyeon coating applicator</p></div>
+        </div>
+        <div class="cert">
+          <div class="c-ico"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1M4.22 4.22l.7.7m12.16 12.16.7.7M1 12h1m20 0h1M4.22 19.78l.7-.7M18.36 5.64l.7-.7"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <div><h4>RUPES Trained Technician</h4><p>BigFoot polishing system certified</p></div>
+        </div>
+        <div class="cert">
+          <div class="c-ico"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <div><h4>Fully Insured &amp; Bonded</h4><p>$2M general liability · All of CA</p></div>
+        </div>
+        <div class="cert">
+          <div class="c-ico"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div><h4>IDA Member</h4><p>International Detailing Association</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     CONTACT
+============================================================ -->
+<div class="page" id="page-contact">
+  <section class="phero">
+    <div class="wrap">
+      <div class="crumb" onclick="nav('home')">← Home / Contact</div>
+      <h1>Let's get your car <span class="gold">sorted.</span></h1>
+      <p>Fill in what you can. We'll text or call within the hour and either give you a number or set up a quick phone call. No pushy sales — just an honest quote.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap cg">
+      <div class="rev">
+        <div id="contact-ok" class="form-ok">Got it — we'll be in touch within the hour. Check your phone for a text from (310) 555-0147.</div>
+        <form id="contact-form" onsubmit="submitForm(event,'contact-form','contact-ok')" novalidate>
+          <div class="row2">
+            <div class="field"><label for="c-name">Your name</label><input type="text" id="c-name" name="name" placeholder="First &amp; last name" required autocomplete="name"></div>
+            <div class="field"><label for="c-phone">Phone number</label><input type="tel" id="c-phone" name="phone" placeholder="(310) 555-0123" required autocomplete="tel"></div>
+          </div>
+          <div class="field"><label for="c-email">Email address</label><input type="email" id="c-email" name="email" placeholder="you@email.com" required autocomplete="email"></div>
+          <div class="row2">
+            <div class="field"><label for="c-vehicle">Year, make &amp; model</label><input type="text" id="c-vehicle" name="vehicle" placeholder="e.g. 2021 BMW M3 Competition"></div>
+            <div class="field"><label for="c-color">Paint colour</label><input type="text" id="c-color" name="color" placeholder="e.g. Black Sapphire Metallic"></div>
+          </div>
+          <div class="field"><label for="c-service">Service interested in</label>
+            <select id="c-service" name="service">
+              <option value="">Select a service</option>
+              <option>Interior Detail — from $149</option>
+              <option>Paint Correction — from $499</option>
+              <option>Ceramic Coating — from $899</option>
+              <option>Full Detail Package — from $299</option>
+              <option>The Refresh Package — $399</option>
+              <option>The Showroom Package — $1,299</option>
+              <option>The Concours Package — $2,199</option>
+              <option>Not sure — need advice</option>
+            </select>
+          </div>
+          <div class="field"><label for="c-loc">Your location (city or ZIP)</label><input type="text" id="c-loc" name="location" placeholder="e.g. Manhattan Beach 90266"></div>
+          <div class="field"><label for="c-msg">Anything else we should know?</label><textarea id="c-msg" name="message" rows="4" placeholder="Describe what's bothering you about the paint or interior — swirls, smell, stains, condition. The more detail the better."></textarea></div>
+          <button type="submit" class="btn btn-g" style="width:100%;justify-content:center;font-size:1rem;padding:16px 26px">Send My Request — We'll Reply Within the Hour</button>
+          <p class="fnote">We'll respond by text or call within 1 hour during business hours (Mon–Sat, 7am–6pm). We never share your information.</p>
+        </form>
+      </div>
+
+      <div class="rev">
+        <div class="cinfo">
+          <div class="ci">
+            <div class="ci-ico"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg></div>
+            <div><h4>Call or text</h4><p><a href="tel:+13105550147">(310) 555-0147</a><br>We answer 7 days a week.</p></div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+            <div><h4>Email</h4><p><a href="mailto:hello@slickcoastdetail.com">hello@slickcoastdetail.com</a><br>Replies within 1 business hour.</p></div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><h4>Service area</h4><p>Fully mobile across LA County — from Malibu to Long Beach, Beverly Hills to Torrance. We come to you.</p></div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <div style="flex:1"><h4>Business hours</h4>
+              <ul class="hrs">
+                <li>Monday – Friday <span>7:00am – 6:00pm</span></li>
+                <li>Saturday <span>8:00am – 5:00pm</span></li>
+                <li>Sunday <span>By appointment only</span></li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <p style="font-family:'Sora',sans-serif;font-size:.76rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Follow the work</p>
+            <div class="socials">
+              <a href="https://instagram.com/slickcoastdetail" target="_blank" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+              <a href="https://tiktok.com/@slickcoastdetail" target="_blank" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.2 1.6 3.6 3.7 3.8V9c-1.3.1-2.5-.3-3.6-1v6.4a5.4 5.4 0 1 1-5.4-5.4c.3 0 .6 0 .9.1v2.4a3 3 0 1 0 2.1 2.9V3h2.3Z"/></svg></a>
+              <a href="https://facebook.com/slickcoastdetail" target="_blank" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5H17V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.1v2.3H7.8V14h2.7v8h3Z"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     SHARED FOOTER
+============================================================ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <div class="brand" onclick="nav('home')" style="cursor:pointer;margin-bottom:14px"><span class="mk">SC</span><span>Slick Coast Detail<small>Los Angeles</small></span></div>
+        <p>Premium mobile auto detailing across Greater Los Angeles. We bring the studio to your driveway.</p>
+        <p style="margin-top:8px;color:var(--gold);font-size:.82rem;font-family:'Sora',sans-serif;font-weight:600">★ 4.9 on Google · 380+ reviews</p>
+        <div class="socials">
+          <a href="https://instagram.com/slickcoastdetail" target="_blank" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://tiktok.com/@slickcoastdetail" target="_blank" aria-label="TikTok"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.2 1.6 3.6 3.7 3.8V9c-1.3.1-2.5-.3-3.6-1v6.4a5.4 5.4 0 1 1-5.4-5.4c.3 0 .6 0 .9.1v2.4a3 3 0 1 0 2.1 2.9V3h2.3Z"/></svg></a>
+          <a href="https://facebook.com/slickcoastdetail" target="_blank" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5H17V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.1v2.3H7.8V14h2.7v8h3Z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a onclick="nav('home')">Home</a>
+        <a onclick="nav('services')">Services &amp; Pricing</a>
+        <a onclick="nav('gallery')">Gallery</a>
+        <a onclick="nav('about')">About Us</a>
+        <a onclick="nav('contact')">Contact</a>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a onclick="nav('services')">Ceramic Coating</a>
+        <a onclick="nav('services')">Paint Correction</a>
+        <a onclick="nav('services')">Interior Detail</a>
+        <a onclick="nav('services')">The Showroom Package</a>
+        <a onclick="nav('services')">The Concours Package</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><a href="tel:+13105550147">(310) 555-0147</a></p>
+        <p><a href="mailto:hello@slickcoastdetail.com">hello@slickcoastdetail.com</a></p>
+        <p>Mobile across all of LA County</p>
+        <p>Mon–Sat · 7am–6pm</p>
+        <p style="margin-top:12px"><a onclick="nav('contact')" class="btn btn-g" style="font-size:.84rem;padding:11px 20px">Book Now →</a></p>
+      </div>
+    </div>
+    <div class="fb">
+      <span>© 2026 Slick Coast Detail. All rights reserved.</span>
+      <span>Premium mobile detailing · Los Angeles, CA · Gtechniq Accredited</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('[data-page]').forEach(b => b.classList.toggle('on', b.dataset.page === page));
+  document.getElementById('nav-links').classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(triggerReveal, 80);
+}
+
+function toggleMenu() {
+  const nl = document.getElementById('nav-links');
+  nl.classList.toggle('open');
+}
+
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const ans = btn.nextElementSibling;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-a').style.maxHeight = '0';
+  });
+  if (!wasOpen) {
+    item.classList.add('open');
+    ans.style.maxHeight = ans.scrollHeight + 'px';
+  }
+}
+
+function submitForm(e, formId, okId) {
+  e.preventDefault();
+  const form = document.getElementById(formId);
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+  document.getElementById(okId).style.display = 'block';
+  form.reset();
+  document.getElementById(okId).scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function triggerReveal() {
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.rev').forEach(el => el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.rev:not(.in)').forEach(el => io.observe(el));
+}
+triggerReveal();
+setTimeout(function(){document.querySelectorAll('.rev').forEach(function(el){el.classList.add('in');});},1400);
+
+document.addEventListener('error', (e) => {
+  const img = e.target;
+  if (img.tagName !== 'IMG' || img.dataset.fb) return;
+  img.dataset.fb = '1';
+  img.src = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAB4AHgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDyYU4U0U4UhiinCkFLSAcKUUgpwpDFFOFNFOFIBwpRSClpDHCnCmilFSMdTqaKUUAOFFGaKkDIFOFNFOFdJA4UopopwqQHCnCmilFIY4U4U0U4UgFFOFNFOpDHClFNpRSGOFOpmaWkA6ikooAyxThTRThW5mKKcKaKcKQxRThTRThSGOpRTRThSAUU4U0UopDHCnU3NKKQDs0UmaM0gHUUlFAzNpRSUorYzHClFNFOpDHClFNFOFIBwpabSikMcKWkpaQDqBSUZoGPoptLSAdmim5ooAoUUUVsQOFKKaKdSAUU4U2lFIY6nA02lpDHZpabSikA6lzTc0uaAFzS5ptLSGLRSUUCKVLRRWpIUtJRQA4UtNpaQx1OptLSAdS03NLmkAtLTc0tAx1Lmm0ZoAdmim0UAVqKKKskKWiigApaSigBwpabS0hjqKbS0gHZpc02lzQA7NFNpaAHUU3NFAyClooqiQooooAKWiigAooooGLRRRQIXNFFFIYtLmiigAzRRRQB/9k=';
+}, true);
+</script>
+</body>
+</html>
